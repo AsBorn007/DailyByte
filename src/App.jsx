@@ -1,27 +1,34 @@
 
-import { createBrowserRouter , RouterProvider } from 'react-router-dom'
-import Layout from './Layout/Layout'
-import Home from './Pages/Home/Home'
-import Category from './Pages/Category/Category.jsx'
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
 
+import Layout from "./Layout/Layout";
+import Home from "./Pages/Home/Home";
+import Category from "./Pages/Category/Category.jsx";
+import SingleNewsPage from "./Pages/SingleNewsPage/SingleNewsPage.jsx";
 
 const router = createBrowserRouter([
   {
-    path:"/",
-    element:<Layout/>,
-    children:[
+    path: "/",
+    element: <Layout />,
+    children: [
       {
-        path:"/",
-        element:<Home/>
+        index: true,
+        element: <Home />,
       },
       {
-        path:"/category",
-        element:<Category/>
+        path: "news/:id",
+        element: <SingleNewsPage />,
       },
-    ]
-  }
-])
- const App = () => {
-  return <RouterProvider router={router}></RouterProvider>
-}
-export default App
+      {
+        path: "category",
+        element: <Category />,
+      },
+    ],
+  },
+]);
+
+const App = () => {
+  return <RouterProvider router={router} />;
+};
+
+export default App;

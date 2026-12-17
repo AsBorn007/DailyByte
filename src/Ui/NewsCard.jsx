@@ -1,14 +1,15 @@
+
 import { Link } from "react-router-dom";
 
 const NewsCard = ({ cardItemsDetails }) => {
   const {
+    id,
     author,
     category,
     description,
     image,
     published,
     title,
-    url,
   } = cardItemsDetails;
 
   return (
@@ -16,9 +17,7 @@ const NewsCard = ({ cardItemsDetails }) => {
 
       {/* News Image */}
       <Link
-        to={url}
-        target="_blank"
-        rel="noopener noreferrer"
+        to={`/news/${id}`}
         className="relative block aspect-[16/10] overflow-hidden bg-gray-100"
       >
         <img
@@ -28,7 +27,6 @@ const NewsCard = ({ cardItemsDetails }) => {
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
 
-        {/* Category Badge */}
         <div className="absolute left-3 top-3 flex flex-wrap gap-2">
           {category?.map((cateItem, i) => (
             <span
@@ -43,12 +41,7 @@ const NewsCard = ({ cardItemsDetails }) => {
 
       {/* News Content */}
       <div className="p-4">
-        <Link
-          to={url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="block"
-        >
+        <Link to={`/news/${id}`} className="block">
           <h2 className="mb-2 line-clamp-2 text-lg font-bold leading-snug text-gray-900 transition-colors group-hover:text-blue-600">
             {title}
           </h2>
@@ -64,7 +57,7 @@ const NewsCard = ({ cardItemsDetails }) => {
             {author || "Unknown Author"}
           </span>
 
-          <time className="shrink-0">
+          <time>
             {published
               ? new Date(published).toLocaleDateString("en-IN", {
                   day: "numeric",
