@@ -3,8 +3,15 @@ import { Link } from "react-router-dom";
 import Navbar from "../../Components/Navbar/Navbar";
 import { logo } from "../../Static/Data";
 import SearchBar from "../../Components/SearchBar/SearchBar";
+import { useEffect } from "react";
+import { getNewsData } from "../../Api/NewsApi";
 
 const Header = () => {
+
+useEffect(()=>{
+  getNewsData()
+},[])
+
   return (
     <header className="w-full bg-white border-b border-gray-200">
 
