@@ -6,7 +6,7 @@ import SearchBar from "../../Components/SearchBar/SearchBar";
 import { useEffect } from "react";
 import { getNewsData } from "../../Api/NewsApi";
 
-const Header = () => {
+const Header = ({onSearch }) => {
 
 useEffect(()=>{
   getNewsData()
@@ -33,7 +33,7 @@ useEffect(()=>{
       </div>
           {/* Search Bar */}
           <div className="flex-1 max-w-md">
-            <SearchBar />
+            <SearchBar  onSearch={onSearch }/>
           </div>
 
         </div>

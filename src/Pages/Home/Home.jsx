@@ -1,18 +1,30 @@
 
+import { useOutletContext } from "react-router-dom";
 import SectionContainer from "../../Components/SectionWrapper/SectionContainer";
 import useNews from "../../Hooks/useNews";
+import { useSearchNews } from "../../Hooks/useSearchNews";
 import FeaturedNewsBanner from "../../Ui/FeaturedNewsBanner";
 import NewsCard from "../../Ui/NewsCard";
 
+
+
 const Home = () => {
-  const { data, isPending, error } = useNews();
+  const { data } = useNews();
 
-  const NewsCardData = data?.news ?? [];
+const {debounceValue} = useOutletContext()
 
-  const FeaturesNews = NewsCardData[0];
-  const RemainingNews = NewsCardData?.slice(1);
+const {
+  data: searchData,
+  isPending: searchPending,
+  error: searchError,
+} = useSearchNews(debounceValue);
 
-  if (isPending) {
+const isSearching = Boolean(debounceValue.trim());
+const NewsCardData  = isSearching ? searchData?.news ?? [] : data?.news ?? []
+const FeaturesNews = NewsCardData[0];
+const RemainingNews = NewsCardData?.slice(1);
+
+  if (isSearching && searchPending) {
     return (
       <SectionContainer>
         <p className="py-20 text-center text-gray-500">
@@ -22,11 +34,11 @@ const Home = () => {
     );
   }
 
-  if (error) {
+  if (isSearching && searchError) {
     return (
       <SectionContainer>
         <p className="py-20 text-center text-red-500">
-          Failed to load news: {error.message}
+          Failed to load news: {searchError.message}
         </p>
       </SectionContainer>
     );
@@ -52,10 +64,9 @@ const Home = () => {
           <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-blue-600">
             Stay Updated
           </p>
-
-          <h1 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
-            Latest News
-          </h1>
+            <h1 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+              {isSearching ? `Search Results: ${debounceValue}` : "Latest News"}
+            </h1>
 
           <p className="mt-2 text-gray-500">
             Discover the latest stories and updates from around the world.
