@@ -7,6 +7,7 @@ const useSearchNews =  (searchItem) => useQuery({
        return SearchNewsData(searchItem)
     },
      enabled: !!searchItem, 
+     staleTime: 1000 * 60 * 10,
 })
 
 export {

@@ -1,4 +1,3 @@
-
 import { useOutletContext } from "react-router-dom";
 import SectionContainer from "../../Components/SectionWrapper/SectionContainer";
 import useNews from "../../Hooks/useNews";
